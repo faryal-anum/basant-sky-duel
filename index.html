@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basant Sky Duel — Kite Fighting Game | Play Free in Browser</title>
+<meta name="description" content="Basant Sky Duel is a free browser kite fighting game: fly over the rooftops, dive across rival kites to cut their strings, ride wind gusts, chase the golden kite, and do not snap your own string. No install needed.">
+<meta property="og:title" content="Basant Sky Duel — Kite Fighting Game">
+<meta property="og:description" content="Bo kata! Dive, cut rival kites, chase the golden kite. Play free in your browser.">
+<meta property="og:image" content="assets/social-preview.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪁</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>🪁 Basant Sky Duel</h1>
+    <p class="tagline">Bo kata! Dive across rival kites to cut their strings — but mind the wind, and do not snap your own.</p>
+  </header>
+
+  <section class="hud" aria-label="Game status">
+    <div><span>Score</span><strong id="score">0</strong></div>
+    <div><span>Kites cut</span><strong id="cuts">0</strong></div>
+    <div><span>Combo</span><strong id="combo">x1</strong></div>
+    <div><span>Kites left</span><strong id="lives">🪁🪁🪁</strong></div>
+    <div><span>Level</span><strong id="level">1</strong></div>
+    <div><span>Wind</span><strong id="wind">· 30%</strong></div>
+    <div><span>Best</span><strong id="best">0</strong></div>
+  </section>
+
+  <div class="tension" aria-label="String tension">
+    <span>String tension</span>
+    <div class="tension-track"><div id="tension-fill"></div></div>
+    <small>Red for too long = your string snaps</small>
+  </div>
+
+  <canvas id="game" width="960" height="540" aria-label="Basant Sky Duel game canvas"></canvas>
+  <p id="message" role="status">Press Start, then dive across a rival kite to cut its string.</p>
+
+  <div class="controls">
+    <button id="start-btn" type="button">▶ Start / Restart</button>
+    <button id="pause-btn" type="button">⏸ Pause (P)</button>
+    <button id="share-btn" type="button">📋 Copy my score</button>
+  </div>
+
+  <section class="how">
+    <h2>How to play</h2>
+    <ul>
+      <li><strong>Fly:</strong> Arrow keys or WASD. On touch, drag — your kite dives toward your finger.</li>
+      <li><strong>Cut:</strong> Hold <kbd>Space</kbd> to dive and cross a rival kite, or drop onto it fast from above. A slow head-on crossing gets <em>you</em> cut.</li>
+      <li><strong>Golden kite:</strong> rare and worth 300 points. Chase it.</li>
+      <li><strong>Wind:</strong> gusts push every kite and raise string tension. Ease off when the tension bar turns red.</li>
+      <li><strong>Levels:</strong> every 5 cuts, rivals arrive faster and in greater numbers. You have 3 kites.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Plain canvas JavaScript, no libraries, no install. Built by a Software Engineer and Graphic Designer who loves a good rooftop sky.</p>
+  </footer>
+</main>
+<script src="src/game.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
